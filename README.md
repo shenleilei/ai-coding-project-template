@@ -1,0 +1,95 @@
+# AI Coding Project Template
+
+This template packages a practical, tool-agnostic workflow for AI-assisted software delivery.
+
+It combines five ideas:
+
+- Spec-first delivery for non-trivial work
+- Persistent project memory for coding agents
+- Small, verifiable implementation tasks
+- Test-gated completion with explicit delivery constraints
+- Living source-of-truth specs for accepted behavior
+
+## Directory Layout
+
+```text
+.
+|-- AGENTS.md
+|-- CLAUDE.md
+|-- REVIEW.md
+|-- PLANS.md
+|-- PROJECT_STANDARD.md
+|-- DELIVERY_CHECKLIST.md
+|-- .github/
+|   `-- copilot-instructions.md
+|-- .kiro/
+|   `-- steering/
+|       |-- engineering.md
+|       |-- product.md
+|       `-- quality.md
+|-- changes/
+|   |-- README.md
+|   `-- _templates/
+|       |-- bugfix/
+|       |   |-- bugfix.md
+|       |   |-- design.md
+|       |   `-- tasks.md
+|       `-- feature/
+|           |-- design.md
+|           |-- requirements.md
+|           `-- tasks.md
+|-- docs/
+|   `-- research-notes.md
+`-- specs/
+    `-- current/
+        `-- README.md
+```
+
+## Recommended Workflow
+
+1. Put long-lived project instructions in `PROJECT_STANDARD.md`.
+2. Define execution behavior in `PLANS.md`.
+3. Define review behavior in `REVIEW.md`.
+4. Mirror only the minimum needed in `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, and `.kiro/steering/`.
+5. For non-trivial work, create a change folder under `changes/`.
+6. Write requirements first, then design, then executable tasks.
+7. Create or update the execution plan if the work is non-trivial.
+8. Implement one task at a time and verify each task.
+9. Do not call the work done until unit tests, integration tests, required checks, and self-review pass.
+10. When behavior is accepted, update `specs/current/` and archive the change folder.
+
+## When To Use A Change Folder
+
+Use a change folder if any of the following is true:
+
+- The change affects more than one module or service
+- The change modifies APIs, schemas, permissions, or state transitions
+- The change has meaningful product or operational risk
+- The change needs team review before coding
+- The expected behavior is not already obvious from existing specs
+
+Skip the formal change folder only for tiny, local, low-risk edits.
+
+## Non-Negotiable Delivery Gates
+
+Behavior-changing work is not complete until all applicable gates pass:
+
+- New or changed business logic has unit tests covering normal, edge, and failure paths
+- Cross-module, cross-service, API, database, queue, or workflow changes have integration tests
+- Bugfixes have regression coverage for the original failure
+- Lint, type-check, and build checks pass if the repository uses them
+- The change has been reviewed against `REVIEW.md` from the whole-system perspective
+- Accepted behavior and operational notes are documented
+
+Use [DELIVERY_CHECKLIST.md](/home/lei/ai-coding-project-template/DELIVERY_CHECKLIST.md) as the pre-merge checklist.
+
+## Adoption
+
+1. Copy this directory into the root of a repository.
+2. Tailor `PROJECT_STANDARD.md` to your stack and release process.
+3. Tailor `PLANS.md` to your planning and execution preferences.
+4. Tailor `REVIEW.md` to your review culture and risk profile.
+5. Keep `AGENTS.md`, `CLAUDE.md`, and `.github/copilot-instructions.md` thin and aligned with the standard.
+6. Tailor `DELIVERY_CHECKLIST.md` to your CI and release gates.
+7. Add domain specs to `specs/current/`.
+8. Start all medium and large work in `changes/`.
