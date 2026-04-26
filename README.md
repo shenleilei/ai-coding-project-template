@@ -21,7 +21,16 @@ It combines five ideas:
 |-- PROJECT_STANDARD.md
 |-- DELIVERY_CHECKLIST.md
 |-- .github/
-|   `-- copilot-instructions.md
+|   |-- copilot-instructions.md
+|   |-- instructions/
+|   |   |-- docs.instructions.md
+|   |   |-- source-build.instructions.md
+|   |   `-- tests.instructions.md
+|   `-- prompts/
+|       |-- explain-runtime-flow.prompt.md
+|       |-- plan-structured-change.prompt.md
+|       |-- review-whole-system.prompt.md
+|       `-- write-regression-test.prompt.md
 |-- .kiro/
 |   `-- steering/
 |       |-- engineering.md
@@ -39,10 +48,12 @@ It combines five ideas:
 |           |-- requirements.md
 |           `-- tasks.md
 |-- docs/
+|   |-- PROMPTING.md
 |   `-- research-notes.md
 `-- specs/
     `-- current/
-        `-- README.md
+        |-- README.md
+        `-- ai-workflow-assets.md
 ```
 
 ## Recommended Workflow
@@ -50,13 +61,15 @@ It combines five ideas:
 1. Put long-lived project instructions in `PROJECT_STANDARD.md`.
 2. Define execution behavior in `PLANS.md`.
 3. Define review behavior in `REVIEW.md`.
-4. Mirror only the minimum needed in `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, and `.kiro/steering/`.
+4. Mirror only the minimum needed in `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `.github/instructions/`, `.github/prompts/`, and `.kiro/steering/`.
 5. For non-trivial work, create a change folder under `changes/`.
 6. Write requirements first, then design, then executable tasks.
 7. Create or update the execution plan if the work is non-trivial.
 8. Implement one task at a time and verify each task.
 9. Do not call the work done until unit tests, integration tests, required checks, and self-review pass.
 10. When behavior is accepted, update `specs/current/` and archive the change folder.
+
+`docs/PROMPTING.md` and the GitHub prompt or instruction assets are optional helpers. They support the workflow but do not replace the root standards.
 
 ## When To Use A Change Folder
 
@@ -81,7 +94,7 @@ Behavior-changing work is not complete until all applicable gates pass:
 - The change has been reviewed against `REVIEW.md` from the whole-system perspective
 - Accepted behavior and operational notes are documented
 
-Use [DELIVERY_CHECKLIST.md](/home/lei/ai-coding-project-template/DELIVERY_CHECKLIST.md) as the pre-merge checklist.
+Use [DELIVERY_CHECKLIST.md](DELIVERY_CHECKLIST.md) as the pre-merge checklist.
 
 ## Adoption
 
@@ -90,6 +103,7 @@ Use [DELIVERY_CHECKLIST.md](/home/lei/ai-coding-project-template/DELIVERY_CHECKL
 3. Tailor `PLANS.md` to your planning and execution preferences.
 4. Tailor `REVIEW.md` to your review culture and risk profile.
 5. Keep `AGENTS.md`, `CLAUDE.md`, and `.github/copilot-instructions.md` thin and aligned with the standard.
-6. Tailor `DELIVERY_CHECKLIST.md` to your CI and release gates.
-7. Add domain specs to `specs/current/`.
-8. Start all medium and large work in `changes/`.
+6. Tailor `docs/PROMPTING.md`, `.github/prompts/`, and `.github/instructions/` only if you want task-specific AI helpers.
+7. Tailor `DELIVERY_CHECKLIST.md` to your CI and release gates.
+8. Add domain specs to `specs/current/`.
+9. Start all medium and large work in `changes/`.

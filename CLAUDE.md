@@ -4,6 +4,7 @@
 @REVIEW.md
 @PLANS.md
 @PROJECT_STANDARD.md
+@DELIVERY_CHECKLIST.md
 
 ## Local Reminder
 

@@ -51,12 +51,16 @@ Borrowed:
 
 - Repository-scoped instructions are useful
 - Instruction scope should be explicit
+- Reusable prompt starters and path-specific guidance are useful when they stay subordinate to the shared standards
 - Conflicting instruction files create unpredictable outcomes
 
 Applied here as:
 
 - `AGENTS.md` for cross-agent instructions
 - `.github/copilot-instructions.md` as a thin wrapper
+- `.github/instructions/` for optional path-specific guidance
+- `.github/prompts/` for optional task starters
+- `docs/PROMPTING.md` for supplemental prompt-shaping guidance
 - Minimal duplication across tool-specific files
 
 ### AGENTS.md
