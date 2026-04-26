@@ -110,6 +110,23 @@ Ask the tool to:
 - list findings before summary
 - call out missing tests, contract drift, lifecycle risks, documentation drift, and reviewability concerns
 
+### SQL Or Data Development Work
+
+Attach or point to:
+
+- `docs/DATA_SQL_AI_GUIDE.md`
+- the relevant `.sql` and schema or property files
+- dialect, platform, and templating context
+- manifests, catalogs, lineage, or semantic metadata when available
+- the expected model or pipeline grain
+
+Ask the tool to:
+
+- make grain, join cardinality, null semantics, and contract assumptions explicit
+- check incremental, backfill, retry, and late-data behavior when relevant
+- prefer project metadata over isolated SQL inference
+- map behavior changes to data-quality tests and verification
+
 ### Runtime Explanation
 
 Attach or point to:

@@ -24,12 +24,16 @@ It combines five ideas:
 |   |-- copilot-instructions.md
 |   |-- instructions/
 |   |   |-- docs.instructions.md
+|   |   |-- sql-data.instructions.md
 |   |   |-- source-build.instructions.md
 |   |   `-- tests.instructions.md
 |   `-- prompts/
 |       |-- explain-runtime-flow.prompt.md
+|       |-- plan-data-sql-change.prompt.md
 |       |-- plan-structured-change.prompt.md
+|       |-- review-data-sql-change.prompt.md
 |       |-- review-whole-system.prompt.md
+|       |-- write-data-quality-tests.prompt.md
 |       `-- write-regression-test.prompt.md
 |-- .kiro/
 |   `-- steering/
@@ -48,12 +52,14 @@ It combines five ideas:
 |           |-- requirements.md
 |           `-- tasks.md
 |-- docs/
+|   |-- DATA_SQL_AI_GUIDE.md
 |   |-- PROMPTING.md
 |   `-- research-notes.md
 `-- specs/
     `-- current/
         |-- README.md
-        `-- ai-workflow-assets.md
+        |-- ai-workflow-assets.md
+        `-- data-sql-ai-guidance.md
 ```
 
 ## Recommended Workflow
@@ -70,6 +76,8 @@ It combines five ideas:
 10. When behavior is accepted, update `specs/current/` and archive the change folder.
 
 `docs/PROMPTING.md` and the GitHub prompt or instruction assets are optional helpers. They support the workflow but do not replace the root standards.
+
+If your repository does SQL, dbt, or data-pipeline work, the optional data domain pack under `docs/DATA_SQL_AI_GUIDE.md`, `.github/prompts/`, and `.github/instructions/sql-data.instructions.md` gives better defaults for grain, contracts, lineage, and data-quality review.
 
 ## When To Use A Change Folder
 
@@ -104,6 +112,7 @@ Use [DELIVERY_CHECKLIST.md](DELIVERY_CHECKLIST.md) as the pre-merge checklist.
 4. Tailor `REVIEW.md` to your review culture and risk profile.
 5. Keep `AGENTS.md`, `CLAUDE.md`, and `.github/copilot-instructions.md` thin and aligned with the standard.
 6. Tailor `docs/PROMPTING.md`, `.github/prompts/`, and `.github/instructions/` only if you want task-specific AI helpers.
-7. Tailor `DELIVERY_CHECKLIST.md` to your CI and release gates.
-8. Add domain specs to `specs/current/`.
-9. Start all medium and large work in `changes/`.
+7. If the repo does SQL, dbt, or data-pipeline work, tailor `docs/DATA_SQL_AI_GUIDE.md` and the SQL/data prompt pack to your stack.
+8. Tailor `DELIVERY_CHECKLIST.md` to your CI and release gates.
+9. Add domain specs to `specs/current/`.
+10. Start all medium and large work in `changes/`.

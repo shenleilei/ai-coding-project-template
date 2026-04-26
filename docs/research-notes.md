@@ -63,6 +63,33 @@ Applied here as:
 - `docs/PROMPTING.md` for supplemental prompt-shaping guidance
 - Minimal duplication across tool-specific files
 
+### Data And SQL AI Workflow Sources
+
+Borrowed:
+
+- SQL linting and formatting should be automated and dialect-aware when possible
+- AI assistance for data work improves when project artifacts and metadata are available
+- Data review should check grain, contracts, tests, documentation, and PR validation instead of treating SQL as plain text
+- Incremental, retry, backfill, and privacy concerns are first-class in data work
+
+Applied here as:
+
+- `docs/DATA_SQL_AI_GUIDE.md` for a reusable SQL and data-development guide
+- `.github/instructions/sql-data.instructions.md` for path-specific data guidance
+- `.github/prompts/*data*` and `*sql*` for planning, reviewing, and testing data changes
+- `specs/current/data-sql-ai-guidance.md` as accepted behavior for the domain pack
+
+GitHub source repositories used for this domain pack:
+
+- `sqlfluff/sqlfluff`
+- `tconbeer/sqlfmt`
+- `dbt-labs/dbt-project-evaluator`
+- `dbt-checkpoint/dbt-checkpoint`
+- `dlt-hub/data_engineering_best_practices`
+- `dbt-labs/dbt-mcp`
+- `AltimateAI/datapilot-cli`
+- `DataRecce/recce`
+
 ### AGENTS.md
 
 Borrowed:
